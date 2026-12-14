@@ -1,0 +1,16 @@
+includes:
+    - vendor/pestphp/pest-plugin-phpstan/extension.neon
+
+parameters:
+
+    level: max
+    paths:
+        - src
+        - config
+
+    excludePaths:
+        - tests/Fixture
+        - tests/*/Fixture
+        - tests/*/*/Fixture
+        - '*/Source/*'
+        - '*/Expected/*'

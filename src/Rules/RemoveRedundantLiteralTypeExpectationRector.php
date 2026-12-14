@@ -1,0 +1,190 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Pest\Rector\Rules;
+
+use Pest\Rector\AbstractSemanticPestRector;
+use Pest\Rector\Analyzer\PestChainAnalyzer;
+use Pest\Rector\Analyzer\SemanticExpectationAnalyzer;
+use Pest\Rector\Registry\PestSemanticIssues;
+use Pest\Rector\ValueObject\CodeSample\CodeSample;
+use Pest\Rector\ValueObject\ExpectationSemanticAnalysis;
+use Pest\Rector\ValueObject\PestSemanticIssue;
+use Pest\Rector\ValueObject\RuleDefinition;
+use PhpParser\Node;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\Expr\PropertyFetch;
+use PhpParser\Node\Identifier;
+
+final class RemoveRedundantLiteralTypeExpectationRector extends AbstractSemanticPestRector
+{
+    /** @var list<string> */
+    private const array SUBJECT_TRANSFORMING_METHODS = ['and', 'json', 'each', 'match', 'sequence', 'unless', 'when'];
+
+    /** @var array<string, string> */
+    private array $fileContentsByPath = [];
+
+    // @codeCoverageIgnoreStart
+    public function getRuleDefinition(): RuleDefinition
+    {
+        return new RuleDefinition(
+            'Removes redundant literal type expectations when a later matcher keeps the chain meaningful',
+            [
+                new CodeSample(
+                    <<<'CODE_SAMPLE'
+expect('pest')
+    ->toBeString()
+    ->toStartWith('p');
+CODE_SAMPLE
+                    ,
+                    <<<'CODE_SAMPLE'
+expect('pest')
+    ->toStartWith('p');
+CODE_SAMPLE
+                ),
+            ]
+        );
+    }
+
+    // @codeCoverageIgnoreEnd
+
+    public function getSemanticIssue(): PestSemanticIssue
+    {
+        return PestSemanticIssues::redundantExpectation();
+    }
+
+    /**
+     * @return array<class-string<Node>>
+     */
+    public function getNodeTypes(): array
+    {
+        return [MethodCall::class];
+    }
+
+    /**
+     * @param  MethodCall  $node
+     */
+    public function refactor(Node $node): ?Node
+    {
+        if (! $this->isExpectChain($node) || ! $node->var instanceof MethodCall) {
+            return null;
+        }
+
+        return $this->removeRedundantMatchersFromChain($node);
+    }
+
+    private function removeRedundantMatchersFromChain(MethodCall $node): ?MethodCall
+    {
+        $hasChanged = false;
+        $current = $node;
+
+        while ($current->var instanceof MethodCall) {
+            $inner = $current->var;
+            $analysis = SemanticExpectationAnalyzer::analyzeLiteralTypeMatcher($inner);
+
+            if (! $analysis instanceof ExpectationSemanticAnalysis || ! $analysis->isRedundant() || ! $this->canRemoveFromChain($current, $inner, $analysis)) {
+                $current = $inner;
+
+                continue;
+            }
+
+            $current->var = $this->unwrapRedundantExpectation($inner, $analysis);
+            $hasChanged = true;
+        }
+
+        return $hasChanged ? $node : null;
+    }
+
+    private function canRemoveFromChain(MethodCall $current, MethodCall $inner, ExpectationSemanticAnalysis $analysis): bool
+    {
+        if (! $current->name instanceof Identifier) {
+            return false;
+        }
+
+        if (in_array($current->name->toString(), self::SUBJECT_TRANSFORMING_METHODS, true)) {
+            return false;
+        }
+
+        foreach (self::SUBJECT_TRANSFORMING_METHODS as $methodName) {
+            if (PestChainAnalyzer::hasMethodNamedBetween($current, $inner, $methodName)) {
+                return false;
+            }
+        }
+
+        if ($analysis->isImpossible()) {
+            return false;
+        }
+
+        if ($this->nodeOrParentsHaveComments($current) || $this->nodeOrParentsHaveComments($inner) || $this->nodeOrDescendantsHaveComments($inner) || $this->hasInlineCommentBetween($inner, $current)) {
+            return false;
+        }
+
+        return ! $analysis->negated
+            || ! $inner->var instanceof PropertyFetch
+            || $inner->var->getComments() === [];
+    }
+
+    private function nodeOrParentsHaveComments(Node $node): bool
+    {
+        $current = $node;
+
+        while ($current instanceof Node) {
+            if ($current->getComments() !== []) {
+                return true;
+            }
+
+            $current = $current->getAttribute('parent');
+        }
+
+        return false;
+    }
+
+    private function nodeOrDescendantsHaveComments(mixed $node): bool
+    {
+        if ($node instanceof Node) {
+            if ($node->getComments() !== []) {
+                return true;
+            }
+
+            return array_any($node->getSubNodeNames(), fn (string $subNodeName): bool => $this->nodeOrDescendantsHaveComments($node->{$subNodeName}));
+        }
+
+        if (! is_array($node)) {
+            return false;
+        }
+
+        return array_any($node, fn ($item): bool => $this->nodeOrDescendantsHaveComments($item));
+    }
+
+    private function hasInlineCommentBetween(MethodCall $inner, MethodCall $current): bool
+    {
+        $startFilePos = $inner->getStartFilePos();
+        $endFilePos = $current->getEndFilePos();
+
+        if ($startFilePos < 0 || $endFilePos < $startFilePos) {
+            return false;
+        }
+
+        $segment = mb_substr($this->getCurrentFileContents(), $startFilePos, $endFilePos - $startFilePos + 1);
+
+        return str_contains($segment, '//') || str_contains($segment, '/*');
+    }
+
+    private function getCurrentFileContents(): string
+    {
+        $filePath = $this->file->getFilePath();
+
+        return $this->fileContentsByPath[$filePath] ??= (string) file_get_contents($filePath);
+    }
+
+    private function unwrapRedundantExpectation(MethodCall $methodCall, ExpectationSemanticAnalysis $analysis): Expr
+    {
+        if (! $analysis->negated || ! $methodCall->var instanceof PropertyFetch) {
+            return $methodCall->var;
+        }
+
+        return $methodCall->var->var;
+    }
+}
