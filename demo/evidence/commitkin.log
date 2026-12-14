@@ -1,0 +1,224 @@
+Commitkin production comparison 01a274c3-54d8-79a0-9458-69a8348847bf — New regression
+https://github.com/commitkin/demo-php-parser/pull/1/checks?check_run_id=151684361721
+GitHub App commitkin (2043789), failure on PR head d965f6410c7a10482d34bb1c8ec3ae82b9411bfa
+Base f7e08dae96dffd4b8360a4839fce5c9676ad7504 = nikic/PHP-Parser 1aa08bf07171e5237490f05e9db648f50abfce0a (git archive)
+Proposed merge 035c64a71fe1dcaf304012458dc7baf66fe5276f = nikic/PHP-Parser 23c8e363d9546e22afa9053d84846f597954b26c (git archive)
+Consumer commitkin/demo-pest-rector 063ec5b6d3d06a7fa09b161420692e91d465e119 = pestphp/pest-plugin-rector 6d54e10cef24c82604a9ed22253bf2ddd9b268a6 with reconstructed lock and PHPUnit adapter
+Command vendor/bin/phpunit demo/TypeCheckTest.php
+Verification 49298368542 passed. Comparison execution 01a274c3-54f0-74ea-8153-682da3a0aeca
+https://github.com/commitkin/demo-pest-rector/actions/runs/49298548489
+Linux amd64 composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
+Original lock SHA256 caeb17afc25a44992d00c06f49ebc97afd319c2f3c588fef6810f847255ab0bf
+Both source packages inherit the locked version label. See the installed ZIP digests and PHPStan's reflected source paths for identity.
+Below are excerpts from the workflow log for the base, proposed merge and fresh retry, in order. Step prefixes, timestamps and trailing spaces removed.
+
+COMMITKIN_PACKAGE {"artifact":"756f1b82883adc4fab641ce52ff265e1ccacb95486de01c3c727edd9e7f48022","installed":"756f1b82883adc4fab641ce52ff265e1ccacb95486de01c3c727edd9e7f48022","selected_version":"v5.8.0","dependencies":"2d0f6920a2a8e35c9caa13221465b69203339547d2b3c0dc1cbd86b5211fee76"}
+COMMITKIN_TEST_START
+| PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+|
+| phpstan/phpstan 2.3.0 b1f9890d9af53a25c58129e78f0aadd31f90d7f4
+| rector/rector 2.7.0 4d6a39b7fff302cac0ce90cd959a53c2f6a32776
+| phpunit/phpunit 13.3.4 d19d90cf860efb7e4d96cee8243e06a248578085
+| pestphp/pest-plugin-phpstan v5.4.0 711093b617b6e77e01cf628125d93abd1bfc6a4e
+| nikic/php-parser v5.8.0 756f1b82883adc4fab641ce52ff265e1ccacb954
+| PHPUnit loaded /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php /** @var array<Arg|VariadicPlaceholder> Arguments */
+| phpstan.neon 8868f54c1d576d8ec4ea5cf54d3118f8f19500f00809b313d738d00f167b190e
+| vendor/phpstan/phpstan/phpstan.phar 64a1e7737c6ac24b798a3331a769241308d40af6504630fd7c9dc9b7f1bec83f
+| vendor/rector/rector/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 54ffc05a3625a13aa374bc6b873eba083557c3bea33ea441634b2be2a9938af0
+| src/AbstractRector.php 8c38ca7f213a0e11341eeb6b31e50507fb1da5eaec7d71d4356a4cb2f5994095
+| src/Rules/EnsureTypeChecksFirstRector.php 1dc972ab57adb2f9c8b9e3ba3e57dc8af67ae00eca45de0932483a19b9c0702d
+| src/Rules/Pest2ToPest3/UsesToExtendRector.php fb6023008efb6b5225079ecc15b9cbf62b67436c082b89d60a26b359617c8b0e
+| src/Rules/RemoveRedundantPestUsesRector.php 96fe4aed077f513b602e86484703705cd438bf0e98cc64ae31f567cdcbba53f5
+| composer --no-plugins test:types (phpstan analyse --ansi)
+| Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Note: Using configuration file /work/phpstan.neon.
+|   0/89 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% 18/89 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20% 36/89 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40% 54/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60% 72/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  80% 89/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+|
+|
+|
+|  [OK] No errors
+|
+|
+| PHPStan runtime parser phar:///work/vendor/phpstan/phpstan/phpstan.phar/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php
+| PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php dd7d54eb0c71f9bae264eb23a4d612d357b32a13f0faf295b1b797d9a05fd53a args=array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>
+| PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php 3226285e87237a5c8f589fe31432d659e3b7a297df31554e68dcc5d1331cb0d0 args=array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>
+| .                                                                   1 / 1 (100%)
+|
+| Time: 00:03.542, Memory: 18.00 MB
+|
+| OK (1 test, 6 assertions)
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+COMMITKIN_PACKAGE {"artifact":"adb4c566ed807df11da694b4965a38f2924489bb299eb0aeb23982694b8b6b9f","installed":"adb4c566ed807df11da694b4965a38f2924489bb299eb0aeb23982694b8b6b9f","selected_version":"v5.8.0","dependencies":"2d0f6920a2a8e35c9caa13221465b69203339547d2b3c0dc1cbd86b5211fee76"}
+COMMITKIN_TEST_START
+| PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+|
+| phpstan/phpstan 2.3.0 b1f9890d9af53a25c58129e78f0aadd31f90d7f4
+| rector/rector 2.7.0 4d6a39b7fff302cac0ce90cd959a53c2f6a32776
+| phpunit/phpunit 13.3.4 d19d90cf860efb7e4d96cee8243e06a248578085
+| pestphp/pest-plugin-phpstan v5.4.0 711093b617b6e77e01cf628125d93abd1bfc6a4e
+| nikic/php-parser v5.8.0 adb4c566ed807df11da694b4965a38f2924489bb
+| PHPUnit loaded /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php /** @var array<Arg|VariadicPlaceholder|ArgPlaceholder> Arguments */
+| phpstan.neon 8868f54c1d576d8ec4ea5cf54d3118f8f19500f00809b313d738d00f167b190e
+| vendor/phpstan/phpstan/phpstan.phar 64a1e7737c6ac24b798a3331a769241308d40af6504630fd7c9dc9b7f1bec83f
+| vendor/rector/rector/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 54ffc05a3625a13aa374bc6b873eba083557c3bea33ea441634b2be2a9938af0
+| src/AbstractRector.php 8c38ca7f213a0e11341eeb6b31e50507fb1da5eaec7d71d4356a4cb2f5994095
+| src/Rules/EnsureTypeChecksFirstRector.php 1dc972ab57adb2f9c8b9e3ba3e57dc8af67ae00eca45de0932483a19b9c0702d
+| src/Rules/Pest2ToPest3/UsesToExtendRector.php fb6023008efb6b5225079ecc15b9cbf62b67436c082b89d60a26b359617c8b0e
+| src/Rules/RemoveRedundantPestUsesRector.php 96fe4aed077f513b602e86484703705cd438bf0e98cc64ae31f567cdcbba53f5
+| composer --no-plugins test:types (phpstan analyse --ansi)
+| Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Note: Using configuration file /work/phpstan.neon.
+|   0/89 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% 18/89 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20% 36/89 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40% 54/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60% 71/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  79% 89/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+|
+|  ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   Line   src/AbstractRector.php
+|  ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   264    Method Pest\Rector\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier|string, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>, is_property: bool}>.
+|          🪪  return.type
+|          💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+|  ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|
+|  ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   Line   src/Rules/Pest2ToPest3/UsesToExtendRector.php
+|  ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   83     Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::transformUsesArgs() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   92     Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::transformUsesArgs() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   148    Method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::collectMethodsFromFuncCall() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>}>.
+|          🪪  return.type
+|          💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+|   245    Method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::collectMethodsUntilUses() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>}> but returns list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>}>.
+|          🪪  return.type
+|          💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+|   257    Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::separateClassesAndTraits() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|  ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|
+|  ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   Line   src/Rules/RemoveRedundantPestUsesRector.php
+|  ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   320    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticPaths() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   326    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticClassNames() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   353    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticClassNames() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|  ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|
+|
+|  [ERROR] Found 9 errors
+|
+|
+| PHPStan runtime parser phar:///work/vendor/phpstan/phpstan/phpstan.phar/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php
+| PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 2ac81c254dd41ed7ec20207c0ec32db9f9c07fc375d8b87bebc1578ebb9e75eb args=array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>
+| PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php ec7050b1bbb2f9a9965c38cad7b224c42eebf305860c703711b437984631ba67 args=array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>
+| Script phpstan analyse --ansi handling the test:types event returned with error code 1
+| Plugins have been disabled automatically as you are running as root, this may be the cause of the script failure.
+| See also https://getcomposer.org/root
+| F                                                                   1 / 1 (100%)
+|
+| Time: 00:06.094, Memory: 20.00 MB
+|
+| There was 1 failure:
+|
+| 1) TypeCheckTest::testPestRectorTypes
+| 264    Method Pest\Rector\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier|string, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>, is_property: bool}>.
+|  [ERROR] Found 9 errors
+| Failed asserting that 1 is identical to 0.
+|
+| /work/demo/TypeCheckTest.php:40
+|
+| FAILURES!
+| Tests: 1, Assertions: 6, Failures: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["TypeCheckTest::testPestRectorTypes TypeCheckTest::testPestRectorTypes\n264    Method Pest\\Rector\\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\\Node\\Expr|PhpParser\\Node\\Identifier|string, args: array<PhpParser\\Node\\Arg|PhpParser\\Node\\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\\Node\\Expr|PhpParser\\Node\\Identifier, args: array<PhpParser\\Node\\Arg|PhpParser\\Node\\ArgPlaceholder|PhpParser\\Node\\VariadicPlaceholder>, is_property: bool}>.\n [ERROR] Found 9 errors\nFailed asserting that 1 is identical to 0.\n\n\/work\/demo\/TypeCheckTest.php:40"]}
+COMMITKIN_PACKAGE {"artifact":"adb4c566ed807df11da694b4965a38f2924489bb299eb0aeb23982694b8b6b9f","installed":"adb4c566ed807df11da694b4965a38f2924489bb299eb0aeb23982694b8b6b9f","selected_version":"v5.8.0","dependencies":"2d0f6920a2a8e35c9caa13221465b69203339547d2b3c0dc1cbd86b5211fee76"}
+COMMITKIN_TEST_START
+| PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
+|
+| Runtime:       PHP 8.5.13
+|
+| phpstan/phpstan 2.3.0 b1f9890d9af53a25c58129e78f0aadd31f90d7f4
+| rector/rector 2.7.0 4d6a39b7fff302cac0ce90cd959a53c2f6a32776
+| phpunit/phpunit 13.3.4 d19d90cf860efb7e4d96cee8243e06a248578085
+| pestphp/pest-plugin-phpstan v5.4.0 711093b617b6e77e01cf628125d93abd1bfc6a4e
+| nikic/php-parser v5.8.0 adb4c566ed807df11da694b4965a38f2924489bb
+| PHPUnit loaded /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php /** @var array<Arg|VariadicPlaceholder|ArgPlaceholder> Arguments */
+| phpstan.neon 8868f54c1d576d8ec4ea5cf54d3118f8f19500f00809b313d738d00f167b190e
+| vendor/phpstan/phpstan/phpstan.phar 64a1e7737c6ac24b798a3331a769241308d40af6504630fd7c9dc9b7f1bec83f
+| vendor/rector/rector/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 54ffc05a3625a13aa374bc6b873eba083557c3bea33ea441634b2be2a9938af0
+| src/AbstractRector.php 8c38ca7f213a0e11341eeb6b31e50507fb1da5eaec7d71d4356a4cb2f5994095
+| src/Rules/EnsureTypeChecksFirstRector.php 1dc972ab57adb2f9c8b9e3ba3e57dc8af67ae00eca45de0932483a19b9c0702d
+| src/Rules/Pest2ToPest3/UsesToExtendRector.php fb6023008efb6b5225079ecc15b9cbf62b67436c082b89d60a26b359617c8b0e
+| src/Rules/RemoveRedundantPestUsesRector.php 96fe4aed077f513b602e86484703705cd438bf0e98cc64ae31f567cdcbba53f5
+| composer --no-plugins test:types (phpstan analyse --ansi)
+| Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+| Note: Using configuration file /work/phpstan.neon.
+|   0/89 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% 18/89 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20% 36/89 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40% 54/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60% 71/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  79% 89/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+|
+|  ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   Line   src/AbstractRector.php
+|  ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   264    Method Pest\Rector\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier|string, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>, is_property: bool}>.
+|          🪪  return.type
+|          💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+|  ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|
+|  ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   Line   src/Rules/Pest2ToPest3/UsesToExtendRector.php
+|  ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   83     Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::transformUsesArgs() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   92     Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::transformUsesArgs() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   148    Method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::collectMethodsFromFuncCall() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>}>.
+|          🪪  return.type
+|          💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+|   245    Method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::collectMethodsUntilUses() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>}> but returns list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>}>.
+|          🪪  return.type
+|          💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+|   257    Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::separateClassesAndTraits() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|  ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|
+|  ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   Line   src/Rules/RemoveRedundantPestUsesRector.php
+|  ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   320    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticPaths() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   326    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticClassNames() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|   353    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticClassNames() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+|          🪪  argument.type
+|  ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|
+|
+|  [ERROR] Found 9 errors
+|
+|
+| PHPStan runtime parser phar:///work/vendor/phpstan/phpstan/phpstan.phar/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php
+| PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 2ac81c254dd41ed7ec20207c0ec32db9f9c07fc375d8b87bebc1578ebb9e75eb args=array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>
+| PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php ec7050b1bbb2f9a9965c38cad7b224c42eebf305860c703711b437984631ba67 args=array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>
+| Script phpstan analyse --ansi handling the test:types event returned with error code 1
+| Plugins have been disabled automatically as you are running as root, this may be the cause of the script failure.
+| See also https://getcomposer.org/root
+| F                                                                   1 / 1 (100%)
+|
+| Time: 00:04.215, Memory: 20.00 MB
+|
+| There was 1 failure:
+|
+| 1) TypeCheckTest::testPestRectorTypes
+| 264    Method Pest\Rector\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier|string, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>, is_property: bool}>.
+|  [ERROR] Found 9 errors
+| Failed asserting that 1 is identical to 0.
+|
+| /work/demo/TypeCheckTest.php:40
+|
+| FAILURES!
+| Tests: 1, Assertions: 6, Failures: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["TypeCheckTest::testPestRectorTypes TypeCheckTest::testPestRectorTypes\n264    Method Pest\\Rector\\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\\Node\\Expr|PhpParser\\Node\\Identifier|string, args: array<PhpParser\\Node\\Arg|PhpParser\\Node\\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\\Node\\Expr|PhpParser\\Node\\Identifier, args: array<PhpParser\\Node\\Arg|PhpParser\\Node\\ArgPlaceholder|PhpParser\\Node\\VariadicPlaceholder>, is_property: bool}>.\n [ERROR] Found 9 errors\nFailed asserting that 1 is identical to 0.\n\n\/work\/demo\/TypeCheckTest.php:40"]}

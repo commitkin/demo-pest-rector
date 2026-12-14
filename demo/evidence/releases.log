@@ -1,0 +1,282 @@
+Separate Composer release runs with original Pest Rector 6d54e10cef24c82604a9ed22253bf2ddd9b268a6 and demo adapter 063ec5b6d3d06a7fa09b161420692e91d465e119
+Offline Linux amd64, PHP 8.5.13, Composer 2.11.3, composer@sha256:00c34bf107ea859ce808b598ac1edad6ad3879136fc4425c8c8ab3cfb45b1b83
+Install each release from its Composer distribution with composer install --no-plugins --no-scripts --no-interaction --no-progress --prefer-dist
+Run vendor/bin/phpunit demo/TypeCheckTest.php in each clean container.
+Only the nikic/php-parser lock entry differs. Fingerprint follows the runner algorithm for the other packages (metadata and installed file digests).
+v5.8.0 lock SHA256 caeb17afc25a44992d00c06f49ebc97afd319c2f3c588fef6810f847255ab0bf
+v5.8.0 distribution SHA256 29959bfd0fc7fd750d7c33c6663af8b656efc4d171a1514b0a42d2dd1116b9af
+v5.9.0 lock SHA256 026d72f5aa7b9f3699724ce09c092ea552e00dc752f4fcf431dd933bc81e0018
+v5.9.0 distribution SHA256 c307260c466a105f12460f1866dc3600938ef4f7f8665e86f0d743a544848846
+
+Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+https://repo.packagist.org could not be fully loaded (Network disabled, request canceled: https://repo.packagist.org/lists/all/summary.json), package information was loaded from the local cache and may be out of date
+Filter list data could not be fetched from some sources (ignored per policy.ignore-unreachable); matches may be incomplete:
+  - Filter summary URL https://repo.packagist.org/lists/all/summary.json returned 404 for composer repo (https://repo.packagist.org)
+Package operations: 65 installs, 0 updates, 0 removals
+  - Installing pestphp/pest-plugin (v5.0.0): Extracting archive
+The "pestphp/pest-plugin" plugin was not loaded as plugins are disabled.
+  - Installing symfony/process (v8.2.1): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing symfony/string (v8.2.1): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing symfony/service-contracts (v3.8.1): Extracting archive
+  - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+  - Installing symfony/console (v8.2.1): Extracting archive
+  - Installing sebastian/environment (9.3.3): Extracting archive
+  - Installing staabm/side-effects-detector (1.0.5): Extracting archive
+  - Installing sebastian/version (7.1.0): Extracting archive
+  - Installing sebastian/type (7.0.2): Extracting archive
+  - Installing sebastian/recursion-context (8.0.1): Extracting archive
+  - Installing sebastian/object-enumerator (8.1.0): Extracting archive
+  - Installing sebastian/object-reflector (6.1.0): Extracting archive
+  - Installing sebastian/global-state (9.0.1): Extracting archive
+  - Installing sebastian/git-state (1.1.0): Extracting archive
+  - Installing sebastian/file-filter (1.0.0): Extracting archive
+  - Installing sebastian/exporter (8.2.1): Extracting archive
+  - Installing sebastian/diff (9.0.1): Extracting archive
+  - Installing sebastian/comparator (8.4.1): Extracting archive
+  - Installing sebastian/cli-parser (5.0.1): Extracting archive
+  - Installing phpunit/php-timer (9.0.0): Extracting archive
+  - Installing phpunit/php-text-template (6.0.1): Extracting archive
+  - Installing phpunit/php-invoker (7.0.0): Extracting archive
+  - Installing phpunit/php-file-iterator (7.0.2): Extracting archive
+  - Installing theseer/tokenizer (2.0.1): Extracting archive
+  - Installing nikic/php-parser (v5.8.0): Extracting archive
+  - Installing sebastian/lines-of-code (5.0.2): Extracting archive
+  - Installing sebastian/complexity (6.0.0): Extracting archive
+  - Installing phpunit/php-code-coverage (14.3.3): Extracting archive
+  - Installing phar-io/version (3.2.1): Extracting archive
+  - Installing phar-io/manifest (2.0.4): Extracting archive
+  - Installing myclabs/deep-copy (1.14.0): Extracting archive
+  - Installing phpunit/phpunit (13.3.4): Extracting archive
+  - Installing jean85/pretty-package-versions (2.1.1): Extracting archive
+  - Installing fidry/cpu-core-counter (1.5.0): Extracting archive
+  - Installing brianium/paratest (v7.25.0): Extracting archive
+  - Installing laravel/agent-detector (v2.0.5): Extracting archive
+  - Installing laravel/pao (v1.1.6): Extracting archive
+  - Installing laravel/pint (v1.32.3): Extracting archive
+  - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing filp/whoops (2.19.5): Extracting archive
+  - Installing nunomaduro/collision (v8.9.6): Extracting archive
+  - Installing symfony/finder (v8.2.1): Extracting archive
+  - Installing webmozart/assert (2.6.0): Extracting archive
+  - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+  - Installing phpdocumentor/reflection-common (2.2.1): Extracting archive
+  - Installing doctrine/deprecations (1.2.0): Extracting archive
+  - Installing phpdocumentor/type-resolver (2.1.0): Extracting archive
+  - Installing phpdocumentor/reflection-docblock (6.0.3): Extracting archive
+  - Installing ta-tikoma/phpunit-architecture-test (0.8.7): Extracting archive
+  - Installing pestphp/pest-plugin-arch (v5.0.0): Extracting archive
+  - Installing psr/simple-cache (3.0.0): Extracting archive
+  - Installing pestphp/pest-plugin-mutate (v5.0.2): Extracting archive
+  - Installing phpstan/phpstan (2.3.0): Extracting archive
+  - Installing pestphp/pest-plugin-profanity (v5.0.0): Extracting archive
+  - Installing pestphp/pest (v5.2.1): Extracting archive
+  - Installing pestphp/pest-plugin-phpstan (v5.4.0): Extracting archive
+  - Installing rector/rector (2.7.0): Extracting archive
+Generating autoload files
+48 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+Non-parser packages: 64 metadata and installed files SHA256 2d0f6920a2a8e35c9caa13221465b69203339547d2b3c0dc1cbd86b5211fee76
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.13
+
+phpstan/phpstan 2.3.0 b1f9890d9af53a25c58129e78f0aadd31f90d7f4
+rector/rector 2.7.0 4d6a39b7fff302cac0ce90cd959a53c2f6a32776
+phpunit/phpunit 13.3.4 d19d90cf860efb7e4d96cee8243e06a248578085
+pestphp/pest-plugin-phpstan v5.4.0 711093b617b6e77e01cf628125d93abd1bfc6a4e
+nikic/php-parser v5.8.0 044a6a392ff8ad0d61f14370a5fbbd0a0107152f
+PHPUnit loaded /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php /** @var array<Arg|VariadicPlaceholder> Arguments */
+phpstan.neon 8868f54c1d576d8ec4ea5cf54d3118f8f19500f00809b313d738d00f167b190e
+vendor/phpstan/phpstan/phpstan.phar 64a1e7737c6ac24b798a3331a769241308d40af6504630fd7c9dc9b7f1bec83f
+vendor/rector/rector/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 54ffc05a3625a13aa374bc6b873eba083557c3bea33ea441634b2be2a9938af0
+src/AbstractRector.php 8c38ca7f213a0e11341eeb6b31e50507fb1da5eaec7d71d4356a4cb2f5994095
+src/Rules/EnsureTypeChecksFirstRector.php 1dc972ab57adb2f9c8b9e3ba3e57dc8af67ae00eca45de0932483a19b9c0702d
+src/Rules/Pest2ToPest3/UsesToExtendRector.php fb6023008efb6b5225079ecc15b9cbf62b67436c082b89d60a26b359617c8b0e
+src/Rules/RemoveRedundantPestUsesRector.php 96fe4aed077f513b602e86484703705cd438bf0e98cc64ae31f567cdcbba53f5
+composer --no-plugins test:types (phpstan analyse --ansi)
+Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+Note: Using configuration file /work/phpstan.neon.
+  0/89 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% 18/89 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20% 36/89 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40% 54/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60% 71/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  79% 89/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+
+
+ [OK] No errors
+
+
+PHPStan runtime parser phar:///work/vendor/phpstan/phpstan/phpstan.phar/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php
+PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php dd7d54eb0c71f9bae264eb23a4d612d357b32a13f0faf295b1b797d9a05fd53a args=array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>
+PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php 3226285e87237a5c8f589fe31432d659e3b7a297df31554e68dcc5d1331cb0d0 args=array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>
+.                                                                   1 / 1 (100%)
+
+Time: 00:05.341, Memory: 18.00 MB
+
+OK (1 test, 6 assertions)
+Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+https://repo.packagist.org could not be fully loaded (Network disabled, request canceled: https://repo.packagist.org/lists/all/summary.json), package information was loaded from the local cache and may be out of date
+Filter list data could not be fetched from some sources (ignored per policy.ignore-unreachable); matches may be incomplete:
+  - Filter summary URL https://repo.packagist.org/lists/all/summary.json returned 404 for composer repo (https://repo.packagist.org)
+Package operations: 65 installs, 0 updates, 0 removals
+  - Installing pestphp/pest-plugin (v5.0.0): Extracting archive
+The "pestphp/pest-plugin" plugin was not loaded as plugins are disabled.
+  - Installing symfony/process (v8.2.1): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing symfony/string (v8.2.1): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing symfony/service-contracts (v3.8.1): Extracting archive
+  - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+  - Installing symfony/console (v8.2.1): Extracting archive
+  - Installing sebastian/environment (9.3.3): Extracting archive
+  - Installing staabm/side-effects-detector (1.0.5): Extracting archive
+  - Installing sebastian/version (7.1.0): Extracting archive
+  - Installing sebastian/type (7.0.2): Extracting archive
+  - Installing sebastian/recursion-context (8.0.1): Extracting archive
+  - Installing sebastian/object-enumerator (8.1.0): Extracting archive
+  - Installing sebastian/object-reflector (6.1.0): Extracting archive
+  - Installing sebastian/global-state (9.0.1): Extracting archive
+  - Installing sebastian/git-state (1.1.0): Extracting archive
+  - Installing sebastian/file-filter (1.0.0): Extracting archive
+  - Installing sebastian/exporter (8.2.1): Extracting archive
+  - Installing sebastian/diff (9.0.1): Extracting archive
+  - Installing sebastian/comparator (8.4.1): Extracting archive
+  - Installing sebastian/cli-parser (5.0.1): Extracting archive
+  - Installing phpunit/php-timer (9.0.0): Extracting archive
+  - Installing phpunit/php-text-template (6.0.1): Extracting archive
+  - Installing phpunit/php-invoker (7.0.0): Extracting archive
+  - Installing phpunit/php-file-iterator (7.0.2): Extracting archive
+  - Installing theseer/tokenizer (2.0.1): Extracting archive
+  - Installing nikic/php-parser (v5.9.0): Extracting archive
+  - Installing sebastian/lines-of-code (5.0.2): Extracting archive
+  - Installing sebastian/complexity (6.0.0): Extracting archive
+  - Installing phpunit/php-code-coverage (14.3.3): Extracting archive
+  - Installing phar-io/version (3.2.1): Extracting archive
+  - Installing phar-io/manifest (2.0.4): Extracting archive
+  - Installing myclabs/deep-copy (1.14.0): Extracting archive
+  - Installing phpunit/phpunit (13.3.4): Extracting archive
+  - Installing jean85/pretty-package-versions (2.1.1): Extracting archive
+  - Installing fidry/cpu-core-counter (1.5.0): Extracting archive
+  - Installing brianium/paratest (v7.25.0): Extracting archive
+  - Installing laravel/agent-detector (v2.0.5): Extracting archive
+  - Installing laravel/pao (v1.1.6): Extracting archive
+  - Installing laravel/pint (v1.32.3): Extracting archive
+  - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing filp/whoops (2.19.5): Extracting archive
+  - Installing nunomaduro/collision (v8.9.6): Extracting archive
+  - Installing symfony/finder (v8.2.1): Extracting archive
+  - Installing webmozart/assert (2.6.0): Extracting archive
+  - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+  - Installing phpdocumentor/reflection-common (2.2.1): Extracting archive
+  - Installing doctrine/deprecations (1.2.0): Extracting archive
+  - Installing phpdocumentor/type-resolver (2.1.0): Extracting archive
+  - Installing phpdocumentor/reflection-docblock (6.0.3): Extracting archive
+  - Installing ta-tikoma/phpunit-architecture-test (0.8.7): Extracting archive
+  - Installing pestphp/pest-plugin-arch (v5.0.0): Extracting archive
+  - Installing psr/simple-cache (3.0.0): Extracting archive
+  - Installing pestphp/pest-plugin-mutate (v5.0.2): Extracting archive
+  - Installing phpstan/phpstan (2.3.0): Extracting archive
+  - Installing pestphp/pest-plugin-profanity (v5.0.0): Extracting archive
+  - Installing pestphp/pest (v5.2.1): Extracting archive
+  - Installing pestphp/pest-plugin-phpstan (v5.4.0): Extracting archive
+  - Installing rector/rector (2.7.0): Extracting archive
+Generating autoload files
+48 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+Non-parser packages: 64 metadata and installed files SHA256 2d0f6920a2a8e35c9caa13221465b69203339547d2b3c0dc1cbd86b5211fee76
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.13
+
+phpstan/phpstan 2.3.0 b1f9890d9af53a25c58129e78f0aadd31f90d7f4
+rector/rector 2.7.0 4d6a39b7fff302cac0ce90cd959a53c2f6a32776
+phpunit/phpunit 13.3.4 d19d90cf860efb7e4d96cee8243e06a248578085
+pestphp/pest-plugin-phpstan v5.4.0 711093b617b6e77e01cf628125d93abd1bfc6a4e
+nikic/php-parser v5.9.0 9e33da9553fe7786f0962b35f4e4ecf01be89def
+PHPUnit loaded /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php /** @var array<Arg|VariadicPlaceholder|ArgPlaceholder> Arguments */
+phpstan.neon 8868f54c1d576d8ec4ea5cf54d3118f8f19500f00809b313d738d00f167b190e
+vendor/phpstan/phpstan/phpstan.phar 64a1e7737c6ac24b798a3331a769241308d40af6504630fd7c9dc9b7f1bec83f
+vendor/rector/rector/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 54ffc05a3625a13aa374bc6b873eba083557c3bea33ea441634b2be2a9938af0
+src/AbstractRector.php 8c38ca7f213a0e11341eeb6b31e50507fb1da5eaec7d71d4356a4cb2f5994095
+src/Rules/EnsureTypeChecksFirstRector.php 1dc972ab57adb2f9c8b9e3ba3e57dc8af67ae00eca45de0932483a19b9c0702d
+src/Rules/Pest2ToPest3/UsesToExtendRector.php fb6023008efb6b5225079ecc15b9cbf62b67436c082b89d60a26b359617c8b0e
+src/Rules/RemoveRedundantPestUsesRector.php 96fe4aed077f513b602e86484703705cd438bf0e98cc64ae31f567cdcbba53f5
+composer --no-plugins test:types (phpstan analyse --ansi)
+Composer could not detect the root package (pestphp/pest-plugin-rector) version, defaulting to '1.0.0'. See https://getcomposer.org/root-version
+Note: Using configuration file /work/phpstan.neon.
+  0/89 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% 18/89 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20% 36/89 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40% 54/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60% 71/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  79% 89/89 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+ ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Line   src/AbstractRector.php
+ ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  264    Method Pest\Rector\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier|string, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>, is_property: bool}>.
+         🪪  return.type
+         💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+ ------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Line   src/Rules/Pest2ToPest3/UsesToExtendRector.php
+ ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  83     Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::transformUsesArgs() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+         🪪  argument.type
+  92     Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::transformUsesArgs() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+         🪪  argument.type
+  148    Method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::collectMethodsFromFuncCall() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>}>.
+         🪪  return.type
+         💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+  245    Method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::collectMethodsUntilUses() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>}> but returns list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>}>.
+         🪪  return.type
+         💡  Offset 'args' (array<int|string, PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>) does not accept type array<int|string, PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>.
+  257    Parameter #1 $args of method Pest\Rector\Rules\Pest2ToPest3\UsesToExtendRector::separateClassesAndTraits() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+         🪪  argument.type
+ ------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Line   src/Rules/RemoveRedundantPestUsesRector.php
+ ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  320    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticPaths() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+         🪪  argument.type
+  326    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticClassNames() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+         🪪  argument.type
+  353    Parameter #1 $args of method Pest\Rector\Rules\RemoveRedundantPestUsesRector::resolveStaticClassNames() expects array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder> given.
+         🪪  argument.type
+ ------ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+ [ERROR] Found 9 errors
+
+
+PHPStan runtime parser phar:///work/vendor/phpstan/phpstan/phpstan.phar/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php
+PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/MethodCall.php 2ac81c254dd41ed7ec20207c0ec32db9f9c07fc375d8b87bebc1578ebb9e75eb args=array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>
+PHPStan analysed symbol /work/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/FuncCall.php ec7050b1bbb2f9a9965c38cad7b224c42eebf305860c703711b437984631ba67 args=array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>
+Script phpstan analyse --ansi handling the test:types event returned with error code 1
+Plugins have been disabled automatically as you are running as root, this may be the cause of the script failure.
+See also https://getcomposer.org/root
+F                                                                   1 / 1 (100%)
+
+Time: 00:05.441, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) TypeCheckTest::testPestRectorTypes
+264    Method Pest\Rector\AbstractRector::collectChainMethods() should return array<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier|string, args: array<PhpParser\Node\Arg|PhpParser\Node\VariadicPlaceholder>, is_property?: bool}> but returns non-empty-list<array{name: PhpParser\Node\Expr|PhpParser\Node\Identifier, args: array<PhpParser\Node\Arg|PhpParser\Node\ArgPlaceholder|PhpParser\Node\VariadicPlaceholder>, is_property: bool}>.
+ [ERROR] Found 9 errors
+Failed asserting that 1 is identical to 0.
+
+/work/demo/TypeCheckTest.php:40
+
+FAILURES!
+Tests: 1, Assertions: 6, Failures: 1.
